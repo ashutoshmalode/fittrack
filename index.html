@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FitTrack</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon-96x96.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body data-theme="light">
+    <header>
+      <div class="wordmark">FitTrack</div>
+      <button class="theme-toggle" id="themeToggle">Dark mode</button>
+    </header>
+
+    <section class="hero">
+      <div class="hero-text">
+        <div class="eyebrow" id="eyebrow">Today's activity</div>
+        <h1 id="greeting">Let's move, Alex.</h1>
+        <p class="sub" id="heroSub">
+          Your last walk's stats are shown below — start a new one anytime.
+        </p>
+      </div>
+      <div class="rings-wrap" id="ringsWrap"></div>
+    </section>
+
+    <section class="gps-section">
+      <div class="gps-card">
+        <div class="card-head">
+          <h2>Live Walk Tracker</h2>
+          <span class="live-badge" id="gpsLiveBadge" style="display: none"
+            >● LIVE</span
+          >
+        </div>
+
+        <div class="gps-status" id="gpsStatus">
+          Tap Start to begin tracking your walk in real time.
+        </div>
+
+        <div class="gps-step-block">
+          <div class="step-display" id="gpsStepDisplay">0</div>
+          <div class="step-sub-label">steps this walk</div>
+        </div>
+
+        <div class="gps-stats-grid">
+          <div class="gps-stat">
+            <div class="gps-stat-value" id="gpsDistance">0.00</div>
+            <div class="gps-stat-label">km</div>
+          </div>
+          <div class="gps-stat">
+            <div class="gps-stat-value" id="gpsSpeed">0.0</div>
+            <div class="gps-stat-label">km/h</div>
+          </div>
+          <div class="gps-stat">
+            <div class="gps-stat-value" id="gpsDuration">00:00</div>
+            <div class="gps-stat-label">duration</div>
+          </div>
+          <div class="gps-stat">
+            <div class="gps-stat-value" id="gpsCalories">0</div>
+            <div class="gps-stat-label">kcal</div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="action-btn primary" id="gpsStartBtn">Start</button>
+          <button class="action-btn" id="gpsPauseBtn" disabled>Pause</button>
+          <button class="action-btn danger" id="gpsStopBtn" disabled>
+            Stop
+          </button>
+        </div>
+
+        <div class="profile-edit-link" id="profileEditLink">
+          Edit weight &amp; height
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-row" id="statsRow"></section>
+
+    <section class="streak-section">
+      <div class="streak-card">
+        <div class="flame" id="flameIcon">🔥</div>
+        <div class="streak-info">
+          <div class="streak-count" id="streakCount">0 day streak</div>
+          <div class="streak-sub">Keep it going — don't break the chain.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="week-section">
+      <h2>This week</h2>
+      <div class="week-chart" id="weekChart"></div>
+    </section>
+
+    <section class="workouts-section">
+      <div class="section-head">
+        <h2>Today's workouts</h2>
+      </div>
+      <div class="workout-list" id="workoutList"></div>
+    </section>
+
+    <div class="celebration-modal" id="celebrationModal">
+      <div class="celebration-box">
+        <div class="celebration-icon">🎉</div>
+        <h2>Goal complete!</h2>
+        <p id="celebrationText">You crushed today's step goal.</p>
+        <button class="celebration-close" id="celebrationClose">Nice!</button>
+      </div>
+    </div>
+
+    <div class="profile-modal" id="profileModal">
+      <div class="profile-box">
+        <h2>Before you start</h2>
+        <p>
+          We use this to calculate your calories burned accurately from your
+          actual walking speed.
+        </p>
+        <div class="profile-field">
+          <label for="profileWeight">Weight (kg)</label>
+          <input
+            type="number"
+            id="profileWeight"
+            min="20"
+            max="300"
+            placeholder="e.g. 68"
+          />
+        </div>
+        <div class="profile-field">
+          <label for="profileHeight">Height (cm)</label>
+          <input
+            type="number"
+            id="profileHeight"
+            min="100"
+            max="250"
+            placeholder="e.g. 172"
+          />
+        </div>
+        <div class="profile-error" id="profileError"></div>
+        <button
+          class="action-btn primary"
+          id="profileSaveBtn"
+          style="width: 100%"
+        >
+          Save &amp; Continue
+        </button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
