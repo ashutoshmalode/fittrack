@@ -2,8 +2,7 @@
 
 A polished, animated fitness dashboard built with vanilla JavaScript — featuring real GPS-based walk tracking, live step counting, accurate calorie calculation, animated activity rings, and a celebration system, all wrapped in a warm, energetic UI with GSAP-powered motion.
 
-> **Live demo:** _add your deployed Vercel URL here_
-> **Repo:** _add your GitHub URL here_
+> **Live Link: https://fittrack-fts.vercel.app/
 
 ---
 
